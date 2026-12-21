@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide de Transition — Mage 48 → Paladin (Bassin de Veilwater)</title>
+  <!-- Google Fonts: Cinzel, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #151b26;
+      --surface-2: #1b2332;
+      --border: #252e40;
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --gold: #e6a83a;
+      --gold-dim: rgba(230, 168, 58, 0.14);
+      --gold-border: rgba(230, 168, 58, 0.35);
+      --cyan: #38b2ac;
+      --cyan-dim: rgba(56, 178, 172, 0.14);
+      --cyan-border: rgba(56, 178, 172, 0.35);
+      --coral: #e06c65;
+      --coral-dim: rgba(224, 108, 101, 0.14);
+      --coral-border: rgba(224, 108, 101, 0.38);
+      --text: #edf1f7;
+      --muted: #96a3b8;
+      --muted-2: #6f7c91;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 420px at 15% -5%, rgba(230, 168, 58, 0.09), transparent 60%),
+        radial-gradient(800px 380px at 85% 0%, rgba(56, 178, 172, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header & Global Progress */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(21, 27, 38, 0.92), rgba(13, 17, 23, 0.96));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .hero-inner {
+      padding: 22px 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 3px;
+    }
+
+    .progress-box {
+      min-width: 260px;
+      flex: 1 1 280px;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.82rem;
+      margin-bottom: 7px;
+      color: var(--muted);
+    }
+
+    .progress-head strong {
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #0b0f15;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Sticky Navigation */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 17, 23, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+      flex: 1 1 auto;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .tab-btn.active {
+      color: var(--gold);
+      background: var(--gold-dim);
+      border-color: var(--gold-border);
+    }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 1 auto;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      color: var(--muted-2);
+      pointer-events: none;
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px 7px 32px;
+      font-size: 0.83rem;
+      width: 190px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold-border);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: #364259;
+    }
+
+    .btn-gold {
+      background: var(--gold-dim);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: rgba(230, 168, 58, 0.22);
+    }
+
+    .btn-cyan {
+      background: var(--cyan-dim);
+      border-color: var(--cyan-border);
+      color: var(--cyan);
+    }
+
+    .btn-cyan:hover {
+      background: rgba(56, 178, 172, 0.22);
+    }
+
+    .btn-danger {
+      background: var(--coral-dim);
+      border-color: var(--coral-border);
+      color: var(--coral);
+    }
+
+    .btn-danger:hover {
+      background: rgba(224, 108, 101, 0.22);
+    }
+
+    /* Main Layout */
+    main {
+      padding: 22px 0 48px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .card-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1rem;
+      color: var(--text);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-kpi {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+    }
+
+    .callout svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.92rem;
+    }
+
+    .callout-gold {
+      background: var(--gold-dim);
+      border-color: var(--gold-border);
+    }
+
+    .callout-gold svg, .callout-gold strong { color: var(--gold); }
+
+    .callout-cyan {
+      background: var(--cyan-dim);
+      border-color: var(--cyan-border);
+    }
+
+    .callout-cyan svg, .callout-cyan strong { color: var(--cyan); }
+
+    .callout-coral {
+      background: var(--coral-dim);
+      border-color: var(--coral-border);
+    }
+
+    .callout-coral svg, .callout-coral strong { color: var(--coral); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .badge-gold {
+      background: var(--gold-dim);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    .badge-cyan {
+      background: var(--cyan-dim);
+      border-color: var(--cyan-border);
+      color: var(--cyan);
+    }
+
+    .badge-coral {
+      background: var(--coral-dim);
+      border-color: var(--coral-border);
+      color: var(--coral);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #10151f;
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.clickable-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    tr.clickable-row:hover {
+      background: rgba(230, 168, 58, 0.07);
+    }
+
+    /* Checklists */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(11, 15, 21, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .check-item:hover {
+      border-color: #364259;
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      margin: 2px 0 0;
+      border-radius: 5px;
+      border: 1.5px solid #485670;
+      background: #0d1117;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 5px;
+      height: 10px;
+      border: solid #081214;
+      border-width: 0 2.2px 2.2px 0;
+      transform: rotate(42deg);
+    }
+
+    .check-item.checked .check-text-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .check-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .check-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .check-text-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .check-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Inline checkbox for tables */
+    .tbl-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    /* Greenlight Widget */
+    .greenlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .gl-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #0f141e;
+      font-size: 0.86rem;
+    }
+
+    .gl-pill.ready {
+      border-color: var(--cyan-border);
+      background: var(--cyan-dim);
+      color: #d7f7f5;
+    }
+
+    .gl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--coral);
+      flex-shrink: 0;
+    }
+
+    .gl-pill.ready .gl-dot {
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    /* Timer */
+    .timer-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(56, 178, 172, 0.08), rgba(21, 27, 38, 0.95));
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .timer-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+    }
+
+    .timer-display.done {
+      color: var(--gold);
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: #0b0f15;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--cyan);
+      transition: width 0.5s linear;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan-border);
+      color: var(--cyan);
+    }
+
+    /* Spot cards */
+    .spot-card {
+      background: rgba(11, 15, 21, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spot-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spot-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spot-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Flow Diagram */
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      background: #0f141e;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      position: relative;
+    }
+
+    .flow-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
+    .flow-step span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Links list */
+    .video-link {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #0f141e;
+      transition: border-color 0.15s ease;
+    }
+
+    .video-link:hover {
+      border-color: var(--gold-border);
+      text-decoration: none;
+    }
+
+    .video-link strong {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .video-link span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* SVG Map Container */
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      background: #0c1017;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 12, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 {
+      font-size: 1.05rem;
+      color: var(--coral);
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .hidden-by-search {
+      display: none !important;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 32px;
+      color: var(--muted-2);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 720px) {
+      .search-input {
+        width: 150px;
+      }
+      .timer-display {
+        font-size: 1.55rem;
+      }
+      .hero-inner {
+        padding: 16px 0 14px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      .sticky-nav, .nav-tools, .timer-controls, .btn, .filter-bar, .modal-backdrop {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .kpi, .callout, .spot-card, .flow-step, .timer-card {
+        background: #fff !important;
+        border-color: #ccc !important;
+        box-shadow: none !important;
+        color: #111 !important;
+      }
+      .section-head h2, .card-title, .kpi-value, .spot-title {
+        color: #111 !important;
+      }
+      .hero-sub, .kpi-label, .kpi-sub, .check-desc, .muted {
+        color: #444 !important;
+      }
+      a {
+        color: #111 !important;
+        text-decoration: underline;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c1.5 3.5 5 5.6 5 10a5 5 0 1 1-10 0c0-2.5 1.3-4.6 3-6.5.2 1.8 1.2 2.9 2.5 3.3C12 6.8 11.4 4.5 12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Guide de Transition — Mage 48 → Paladin</h1>
+          <div class="hero-sub">Enshrouded 1.0 · Bassin de Veilwater · Progression, Coffres, Respec &amp; Endgame</div>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-head">
+          <span>Progression globale</span>
+          <strong id="globalProgressText">0 % (0 / 0)</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="globalProgressFill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Navigation du guide">
+    <div class="container nav-inner">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Vue d'ensemble
+        </button>
+        <button class="tab-btn" data-tab="phase1" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 1 1-12 0c0-2.5 1.5-5 3.5-7 .2 2 1.4 3.2 2.5 3.5"/></svg>
+          Phase 1 : Flamme 5
+        </button>
+        <button class="tab-btn" data-tab="phase2" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          Phase 2 : Coffres (Bassin)
+        </button>
+        <button class="tab-btn" data-tab="phase3" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Phase 3 : Respec Paladin
+        </button>
+        <button class="tab-btn" data-tab="phase4" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14.5 17.5 3 3 3-3"/><path d="M20 6 9 17l-5-5"/></svg>
+          Phase 4 : Élites &amp; Donjon
+        </button>
+        <button class="tab-btn" data-tab="phase5" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Phase 5 : Endgame
+        </button>
+      </div>
+
+      <div class="nav-tools">
+        <div class="search-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Filtrer l'onglet..." aria-label="Filtrer les éléments" />
+        </div>
+        <button class="btn btn-danger" id="resetProgressBtn" title="Réinitialiser toutes les cases cochées">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: VUE D'ENSEMBLE -->
+    <section id="tab-overview" class="tab-panel active" role="tabpanel">
+      <div class="section-head">
+        <h2>Vue d'ensemble — État de départ vérifié</h2>
+        <p>Situation exacte du personnage avant d'entamer la transition vers le Paladin du Bassin de Veilwater.</p>
+      </div>
+
+      <div class="grid grid-kpi">
+        <div class="kpi searchable">
+          <div class="kpi-label">Niveau personnage <span class="badge">Objectif 50</span></div>
+          <div class="kpi-value">48</div>
+          <div class="kpi-sub">À 2 niveaux du plafond actuel</div>
+        </div>
+        <div class="kpi searchable">
+          <div class="kpi-label">Points de compétence <span class="badge">Obj. ~204</span></div>
+          <div class="kpi-value">128 pts</div>
+          <div class="kpi-sub">1 disponible + 127 remboursables</div>
+        </div>
+        <div class="kpi searchable">
+          <div class="kpi-label">Runes en stock <span class="badge badge-gold">Respec : 127</span></div>
+          <div class="kpi-value">2 917</div>
+          <div class="kpi-sub">~4,4 % de ta réserve pour le reset total</div>
+        </div>
+        <div class="kpi searchable">
+          <div class="kpi-label">Flamme <span class="badge badge-cyan">Vers niv. 5</span></div>
+          <div class="kpi-value">Niveau 4</div>
+          <div class="kpi-sub">8 autels max → 10 en Flamme 5</div>
+        </div>
+        <div class="kpi searchable">
+          <div class="kpi-label">Autel Sillage du Bois-Flotté</div>
+          <div class="kpi-value">Niveau 3</div>
+          <div class="kpi-sub">Zone protégée : 120 m × 120 m × 120 m</div>
+        </div>
+        <div class="kpi searchable">
+          <div class="kpi-label">Tempête violette <span class="badge badge-gold">Équipée</span></div>
+          <div class="kpi-value">42 / 42 Légendaire</div>
+          <div class="kpi-sub">43,2 de puissance · À garder pendant le farm</div>
+        </div>
+        <div class="kpi searchable">
+          <div class="kpi-label">Hydre du loup <span class="badge badge-coral">Au coffre</span></div>
+          <div class="kpi-value">18 / 22 Épique</div>
+          <div class="kpi-sub">Objet de savoir · Laisser au coffre</div>
+        </div>
+      </div>
+
+      <div class="callout callout-gold searchable">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <div>
+          <strong>Règle d'or immédiate</strong>
+          Laisse l'<strong>Hydre du loup</strong> au coffre sans la monter et ne déclenche aucun respec tant que le trio Paladin du Bassin n'est pas prêt.
+        </div>
+      </div>
+
+      <div class="card searchable" id="greenlightWidget">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          Où en est le feu vert Respec ?
+          <span class="badge" id="greenlightBadge" style="margin-left:auto;">En attente</span>
+        </div>
+        <div class="hero-sub">Reflète en direct les cases cochées dans le tableau de tri du loot (Phase 2). Dès que les 3 piliers sont validés, la bascule Paladin à 127 Runes est sans downgrade.</div>
+        <div class="greenlight-grid">
+          <div class="gl-pill" id="gl-mace">
+            <span class="gl-dot"></span>
+            <span><strong>Masse 1 main</strong> — Vesztah's Mace ou Mace of Wrath</span>
+          </div>
+          <div class="gl-pill" id="gl-shield">
+            <span class="gl-dot"></span>
+            <span><strong>Bouclier</strong> — Golden Bulwark Shield</span>
+          </div>
+          <div class="gl-pill" id="gl-chest">
+            <span class="gl-dot"></span>
+            <span><strong>Torse lourd</strong> — Golden Bulwark Chestplate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Résumé tactique en 5 étapes (clique sur une ligne pour ouvrir la phase)
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Étape</th>
+                <th>Zone</th>
+                <th>Personnage</th>
+                <th>Objectif concret</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="clickable-row" data-jump="phase1">
+                <td><span class="badge badge-gold">Étape 1</span></td>
+                <td>Plateaux nomades (<em>Jasper Isles</em>)</td>
+                <td>Mage Tempête violette</td>
+                <td>Outils de forge + ressources Flamme 5 + Racines croisées</td>
+              </tr>
+              <tr class="clickable-row" data-jump="phase2">
+                <td><span class="badge badge-cyan">Étape 2</span></td>
+                <td>Bassin de Veilwater (boucle coffres)</td>
+                <td>Mage + pièces lourdes lootées</td>
+                <td><em>Vesztah's Mace / Mace of Wrath</em>, <em>Golden Bulwark</em>, <em>Ultimate Ring of Health</em></td>
+              </tr>
+              <tr class="clickable-row" data-jump="phase3">
+                <td><span class="badge badge-gold">Étape 3</span></td>
+                <td>Autel de la Flamme</td>
+                <td>Respec → Paladin (128 pts)</td>
+                <td>127 Runes, arbre en quatre blocs, rodage parade/grappin</td>
+              </tr>
+              <tr class="clickable-row" data-jump="phase4">
+                <td><span class="badge badge-cyan">Étape 4</span></td>
+                <td>Bassin (élites + Salles Creuses)</td>
+                <td>Paladin</td>
+                <td><em>Gem of Armoring</em>, <em>Hyperspecialization</em>, <em>Greater Necromancy</em>, <em>Fell Black Knight / Cursed Mocking Shield</em>, <em>Venerable Hollow</em></td>
+              </tr>
+              <tr class="clickable-row" data-jump="phase5">
+                <td><span class="badge badge-gold">Étape 5</span></td>
+                <td>Racines + Berceau des cendres</td>
+                <td>Paladin (128 → ~204 pts)</td>
+                <td>Flamme 9+, sets <em>Lifelock / Embergard / Crestflame</em>, <em>Solar Mace</em> ×2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PHASE 1 FLAMME 5 -->
+    <section id="tab-phase1" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>Phase 1 : Flamme 5</h2>
+        <p>Plateaux nomades — Débloquer la Flamme 5 et les Outils de forge.</p>
+      </div>
+
+      <div class="callout callout-coral searchable">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <div>
+          <strong>Ne farme aucun équipement niveau 15–18 ici</strong>
+          Pas de <em>Guardian Set</em>, pas de <em>Twin Soul Mace</em>, pas de Salles Creuses des Plateaux. L'unique but est la Flamme 5 et les Outils de forge.
+        </div>
+      </div>
+
+      <div class="grid grid-kpi searchable">
+        <div class="kpi">
+          <div class="kpi-label">Autels activables</div>
+          <div class="kpi-value">8 → 10</div>
+          <div class="kpi-sub">Marge pour la boucle au Bassin</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Temps dans la Brume</div>
+          <div class="kpi-value">16 min → 18 min</div>
+          <div class="kpi-sub">+2 minutes de confort</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Capacité source d'eau</div>
+          <div class="kpi-value">5 → 10</div>
+          <div class="kpi-sub">Bonus de base</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Bonus d'attributs</div>
+          <div class="kpi-value">+3 → +4</div>
+          <div class="kpi-sub">Bonus permanent de la Flamme</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Savoir artisanal</div>
+          <div class="kpi-value">16 → 21</div>
+          <div class="kpi-sub">Niveau d'objet débloqué</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card searchable">
+          <div class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Itinéraire (« Où aller »)
+          </div>
+          <ul class="checklist">
+            <li class="check-item">
+              <input type="checkbox" data-id="p1_route_spire" />
+              <div class="check-content">
+                <div class="check-top"><span class="check-text-title">Point de départ : Tour des Anciens (Ancient Spire)</span></div>
+                <div class="check-desc">Tour des Anciens des Plateaux nomades pour planer directement vers <em>Umber Hollow</em> et <em>Jasper Isles</em>.</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1_route_jasper" />
+              <div class="check-content">
+                <div class="check-top"><span class="check-text-title">Cible prioritaire : Jasper Isles (Brume niveau 4)</span></div>
+                <div class="check-desc">Environ <strong>130 m à l'ouest d'Umber Hollow</strong> et <strong>160 m au sud-est de Pondsworth</strong>. Ouvrir le coffre de la quête <em>The Blacksmith's Request</em> (<em>Blazing Rock → Conway Camp → Jasper Isles</em>) pour récupérer les <strong>Outils de forge (Smithing Tools)</strong>. Ramasser les <strong>~19 spots de viande de champignon à la menthe</strong> alentour et ouvrir le coffre légendaire atteignable en planant depuis le rebord hors Brume.</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1_route_roots" />
+              <div class="check-content">
+                <div class="check-top"><span class="check-text-title">En chemin : Racines de Brume &amp; Puits d'élixir</span></div>
+                <div class="check-desc">Détruire toutes les Racines de Brume et Puits d'élixir faciles croisés pour combler l'écart <strong>128 → ~204 points</strong>.</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1_route_finish" />
+              <div class="check-content">
+                <div class="check-top"><span class="check-text-title">Étape finale : Retour à la base</span></div>
+                <div class="check-desc">Poser les <strong>Outils de forge</strong> près du Forgeron et activer la <strong>Flamme 5</strong>.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <div class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Checklist interactive Flamme 5
+          </div>
+          <ul class="checklist">
+            <li class="check-item checked">
+              <input type="checkbox" data-id="p1_res_surv" checked />
+              <div class="check-content">
+                <div class="check-top">
+                  <span class="check-text-title">Survivants / lits abrités</span>
+                  <span class="badge badge-cyan mono">10 / 6 · 7 / 6 · Validé</span>
+                </div>
+              </div>
+            </li>
+            <li class="check-item checked">
+              <input type="checkbox" data-id="p1_res_spark" checked />
+              <div class="check-content">
+                <div class="check-top">
+                  <span class="check-text-title">Étincelle</span>
+                  <span class="badge badge-cyan mono">41 / 20 · Validé</span>
+                </div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1_res_mint" />
+              <div class="check-content">
+                <div class="check-top">
+                  <span class="check-text-title">Viande de champignon à la menthe</span>
+                  <span class="badge badge-gold mono">10 / 20 · Reste 10</span>
+                </div>
+                <div class="check-desc">Plateaux nomades, Brume (notamment vers <em>Jasper Isles</em>)</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1_res_bone" />
+              <div class="check-content">
+                <div class="check-top">
+                  <span class="check-text-title">Os fossilisé</span>
+                  <span class="badge badge-gold mono">2 / 20 · Reste 18</span>
+                </div>
+                <div class="check-desc">Fossiles géants</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1_res_ammo" />
+              <div class="check-content">
+                <div class="check-top">
+                  <span class="check-text-title">Glande d'ammoniac</span>
+                  <span class="badge badge-coral mono">0 / 20 · Reste 20</span>
+                </div>
+                <div class="check-desc">Déchus, Brume des Plateaux nomades</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1_res_tin" />
+              <div class="check-content">
+                <div class="check-top">
+                  <span class="check-text-title">Minerai d'étain</span>
+                  <span class="badge badge-gold mono">7 / 20 · Reste 13</span>
+                </div>
+                <div class="check-desc">Plateaux nomades, Brume</div>
+              </div>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" data-id="p1_res_last" />
+              <div class="check-content">
+                <div class="check-top">
+                  <span class="check-text-title">Dernière ligne en bas du menu</span>
+                  <span class="badge badge-coral">À vérifier</span>
+                </div>
+                <div class="check-desc">Partiellement coupée — scroller en bas de <em>Renforcez la Flamme</em> avant de partir.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PHASE 2 COFFRES BASSIN -->
+    <section id="tab-phase2" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>Phase 2 : Coffres (Bassin de Veilwater)</h2>
+        <p>50 coffres d'or dans le Bassin (ennemis niveau 37–45, paliers de butin 1–7). Garde <strong>Tempête violette (42 / 42)</strong> équipée.</p>
+      </div>
+
+      <div class="callout callout-coral searchable">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div>
+          <strong>Rectif 1.0 sur le respawn des coffres</strong>
+          Quitter vers le menu puis recharger ne remplit plus systématiquement un coffre instantanément. Les retours de joueurs et guides 1.0 indiquent un délai de <strong>30 minutes consécutives en jeu</strong> (parfois jusqu'à 1 heure), à condition de ne pas s'approcher du chunk (<strong>~562 m de marge recommandée</strong> pour ne pas réinitialiser le minuteur). En solo, fermer complètement le jeu peut figer le timer au retour (charger le monde, ressortir au menu puis recharger pour le relancer). Note PinDrop : les fichiers 1.0 lus n'affichent pas de règle explicite de refill — mieux vaut enchaîner les 5 à 6 coffres d'un seul coup, puis aller farmer la Flamme 5 ou aménager le Sillage du Bois-Flotté pendant 30 min avant de relancer la boucle.
+        </div>
+      </div>
+
+      <!-- Timer -->
+      <div class="timer-card searchable" id="timerCard">
+        <div>
+          <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Minuteur de respawn coffres (30:00)</div>
+          <div class="timer-display" id="timerDisplay">30:00</div>
+          <div id="timerStatus" style="font-size:0.82rem; color:var(--muted);">Éloigne-toi à plus de <strong>~562 m</strong> du chunk pendant le décompte.</div>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-cyan" id="timerStartBtn">Démarrer</button>
+          <button class="btn" id="timerPauseBtn">Pause</button>
+          <button class="btn btn-danger" id="timerResetBtn">Réinitialiser</button>
+        </div>
+        <div class="timer-bar-wrap">
+          <div class="timer-bar" id="timerBar"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card searchable">
+          <div class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Matériel obligatoire dans le sac
+          </div>
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox" data-id="p2_gear_pick" /><div class="check-content"><div class="check-text-title">Pioche &amp; Hache</div><div class="check-desc">Pour ouvrir les murs fissurés, planches et fenêtres grillagées</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p2_gear_picks" /><div class="check-content"><div class="check-text-title">Bon stock de crochets (lockpicks)</div><div class="check-desc">Utile notamment pour Mining Rift</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p2_gear_mob" /><div class="check-content"><div class="check-text-title">Double Jump, Updraft, Blink / Emergency Blink</div><div class="check-desc">Esquive sans combat et trajectoires aériennes</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p2_gear_bag" /><div class="check-content"><div class="check-text-title">Inventaire vidé à la base</div><div class="check-desc">Garder potions soin/mana et nourriture endurance/régén</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p2_gear_dive" /><div class="check-content"><div class="check-text-title">Masque de plongée / palmes</div><div class="check-desc">Recommandés si tu fais <em>Fishing Island</em></div></div></li>
+          </ul>
+          <div style="margin-top:12px; font-size:0.83rem; color:var(--muted);">
+            <strong>Contexte :</strong> Deux pôles très denses : <em>Gateway Outpost "Endflame"</em> (7 coffres dans 400 m) et <em>Veilwater Basin Outlook</em> (6 coffres dans 400 m).<br />
+            <strong>Tempête violette (42 / 42) :</strong> +12 % Opportuniste, +32 % Sans pitié sur cibles trempées.<br />
+            <strong>Rappel base :</strong> ne compte pas sur les 2 coffres d'argent et 4 coffres en bois du Sillage du Bois-Flotté (inclus dans le cube 120 m × 120 m × 120 m de l'autel niveau 3, ne se réinitialisent probablement pas).
+          </div>
+        </div>
+
+        <div class="card searchable">
+          <div class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            Plan tactique des 3 Autels niveau 1
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 540 270" width="100%" height="auto" role="img" aria-label="Schéma des 3 Autels niveau 1 et boucle de vol Endflame vers Mining Rift vers Drak'Dal Temple">
+              <defs>
+                <marker id="arrowGold" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#e6a83a" />
+                </marker>
+                <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#38b2ac" />
+                </marker>
+              </defs>
+              <!-- Background grid -->
+              <rect x="0" y="0" width="540" height="270" fill="#0c1017" rx="6" />
+              <line x1="0" y1="90" x2="540" y2="90" stroke="#182030" stroke-width="1" />
+              <line x1="0" y1="180" x2="540" y2="180" stroke="#182030" stroke-width="1" />
+              <line x1="180" y1="0" x2="180" y2="270" stroke="#182030" stroke-width="1" />
+              <line x1="360" y1="0" x2="360" y2="270" stroke="#182030" stroke-width="1" />
+
+              <!-- Flight loop arrows -->
+              <path d="M 165 65 L 258 106" stroke="#e6a83a" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrowGold)" />
+              <text x="195" y="75" fill="#e6a83a" font-size="10" font-family="JetBrains Mono, monospace">~290 m SE</text>
+
+              <path d="M 275 130 L 178 190" stroke="#e6a83a" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrowGold)" />
+              <text x="230" y="170" fill="#e6a83a" font-size="10" font-family="JetBrains Mono, monospace">~400 m SO</text>
+
+              <!-- Exit TP -->
+              <path d="M 168 212 C 260 245, 360 245, 428 218" stroke="#38b2ac" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrowCyan)" fill="none" />
+              <text x="242" y="252" fill="#38b2ac" font-size="10" font-family="JetBrains Mono, monospace">TP sortie &gt; ~562 m (30 min)</text>
+
+              <!-- Autel 3 -->
+              <circle cx="95" cy="52" r="14" fill="rgba(230,168,58,0.18)" stroke="#e6a83a" stroke-width="2" />
+              <text x="95" y="56" text-anchor="middle" fill="#e6a83a" font-size="11" font-weight="bold" font-family="JetBrains Mono, monospace">A3</text>
+              <text x="24" y="28" fill="#edf1f7" font-size="10" font-weight="600">Autel 3 (niv. 1, haut NO)</text>
+
+              <!-- Endflame -->
+              <rect x="115" y="48" width="90" height="28" rx="6" fill="#151b26" stroke="#e6a83a" />
+              <text x="160" y="66" text-anchor="middle" fill="#edf1f7" font-size="10" font-weight="600">Endflame</text>
+
+              <!-- Mining Rift -->
+              <rect x="255" y="102" width="102" height="28" rx="6" fill="#151b26" stroke="#e6a83a" />
+              <text x="306" y="120" text-anchor="middle" fill="#edf1f7" font-size="10" font-weight="600">Mining Rift</text>
+
+              <!-- Drak'Dal Temple -->
+              <rect x="70" y="188" width="118" height="28" rx="6" fill="#151b26" stroke="#e6a83a" />
+              <text x="129" y="206" text-anchor="middle" fill="#edf1f7" font-size="10" font-weight="600">Drak'Dal Temple</text>
+
+              <!-- Autel 1 -->
+              <circle cx="420" cy="60" r="13" fill="rgba(56,178,172,0.16)" stroke="#38b2ac" stroke-width="2" />
+              <text x="420" y="64" text-anchor="middle" fill="#38b2ac" font-size="10" font-weight="bold" font-family="JetBrains Mono, monospace">A1</text>
+              <text x="440" y="57" fill="#edf1f7" font-size="10" font-weight="600">Capybara Oasis</text>
+              <text x="440" y="70" fill="#96a3b8" font-size="9">hors cascade</text>
+
+              <!-- Autel 2 -->
+              <circle cx="420" cy="126" r="13" fill="rgba(56,178,172,0.16)" stroke="#38b2ac" stroke-width="2" />
+              <text x="420" y="130" text-anchor="middle" fill="#38b2ac" font-size="10" font-weight="bold" font-family="JetBrains Mono, monospace">A2</text>
+              <text x="440" y="123" fill="#edf1f7" font-size="10" font-weight="600">Fishing Island</text>
+              <text x="440" y="136" fill="#96a3b8" font-size="9">optionnel (plongée)</text>
+
+              <!-- Base -->
+              <rect x="392" y="192" width="128" height="32" rx="6" fill="#151b26" stroke="#38b2ac" />
+              <text x="456" y="206" text-anchor="middle" fill="#38b2ac" font-size="9.5" font-weight="600">Sillage Bois-Flotté</text>
+              <text x="456" y="218" text-anchor="middle" fill="#96a3b8" font-size="8.5">ou Plateaux nomades</text>
+            </svg>
+          </div>
+          <div style="margin-top:8px; font-size:0.81rem; color:var(--muted);">
+            <strong>A3 (en hauteur)</strong> permet d'enchaîner en un seul vol : <em>Endflame → ~290 m SE → Mining Rift → ~400 m SO → Drak'Dal Temple</em>. Laisse chaque autel de farm au <strong>niveau 1</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Spots -->
+      <div class="card searchable">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Les 6 spots exacts de coffres d'or
+        </div>
+        <div class="filter-bar" id="spotFilters">
+          <button class="filter-pill active" data-filter="all">Tous (6)</button>
+          <button class="filter-pill" data-filter="none">Aucun combat</button>
+          <button class="filter-pill" data-filter="dodge">Esquivables</button>
+          <button class="filter-pill" data-filter="clear">Hors Brume</button>
+        </div>
+        <div class="grid grid-2" id="spotsGrid">
+          <div class="spot-card searchable" data-combat="none" data-mist="clear">
+            <div class="spot-head">
+              <div class="spot-title">1. Capybara Oasis</div>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" class="tbl-check" data-id="spot_1" /> Visité ce tour
+              </label>
+            </div>
+            <div class="spot-meta">
+              <span class="badge badge-cyan">Aucun combat</span>
+              <span class="badge badge-gold">Hors Brume</span>
+            </div>
+            <div class="check-desc">Ferme/oasis au bord du Bassin (accessible tôt même en évitant la Brume mortelle depuis Revelwood). Entrée cachée sous/derrière la petite cascade ; coffre d'or niveau ~39. Ne pose pas ton autel dessus sinon il ne se réinitialise plus.</div>
+          </div>
+
+          <div class="spot-card searchable" data-combat="none" data-mist="clear">
+            <div class="spot-head">
+              <div class="spot-title">2. Fishing Island</div>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" class="tbl-check" data-id="spot_2" /> Visité ce tour
+              </label>
+            </div>
+            <div class="spot-meta">
+              <span class="badge badge-cyan">Aucun combat</span>
+              <span class="badge badge-gold">Hors Brume</span>
+            </div>
+            <div class="check-desc">Île de la quête de pêche (au nord, icône de pêche supérieure). Plonge côté opposé au ponton, derrière l'arche en pierre / ruine en forme de losange : tunnel sous-marin vers un coffre d'or. Oxygène : faisable sans casque mais très juste ; masque/palmes/nourriture d'endurance aquatique conseillés.</div>
+          </div>
+
+          <div class="spot-card searchable" data-combat="dodge" data-mist="clear">
+            <div class="spot-head">
+              <div class="spot-title">3. Mining Rift</div>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" class="tbl-check" data-id="spot_3" /> Visité ce tour
+              </label>
+            </div>
+            <div class="spot-meta">
+              <span class="badge">Esquivables (niv. 43–45 en bas)</span>
+              <span class="badge badge-gold">Hors Brume</span>
+            </div>
+            <div class="check-desc">Nord (<span class="mono">X 3 737, Z 7 156</span>), à ~288 m au sud de Gateway Outpost "Endflame" (Sanctuaire à 161 m à l'est). Plane sur le toit troué de la grande maison du camp, descends sous les combles, puis crochète la porte (ou casse le mur à la pioche). Note : les 3 coffres d'argent à côté contiennent des pièces fixes du set <em>Lumberer</em> — ne perds pas de temps dessus.</div>
+          </div>
+
+          <div class="spot-card searchable" data-combat="dodge" data-mist="clear">
+            <div class="spot-head">
+              <div class="spot-title">4. Gateway Outpost "Endflame"</div>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" class="tbl-check" data-id="spot_4" /> Visité ce tour
+              </label>
+            </div>
+            <div class="spot-meta">
+              <span class="badge">Esquivables</span>
+              <span class="badge badge-gold">Hors Brume</span>
+            </div>
+            <div class="check-desc">Nord-ouest, juste à l'ouest de Cromville (~360 m). Vise les maisons en ruine par le toit / fenêtres grillagées (à casser à la hache ou pioche) pour tomber sur le coffre d'or du grenier/étage sans passer par la cour. Note pré-1.0 : donnait systématiquement une hache à 2 mains précise avec parfois une arme aléatoire bonus.</div>
+          </div>
+
+          <div class="spot-card searchable" data-combat="dodge" data-mist="clear">
+            <div class="spot-head">
+              <div class="spot-title">5. Drak'Dal Temple (nord de Little Lagoon)</div>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" class="tbl-check" data-id="spot_5" /> Visité ce tour
+              </label>
+            </div>
+            <div class="spot-meta">
+              <span class="badge">Esquivables (saute tout le donjon)</span>
+              <span class="badge badge-gold">Hors Brume</span>
+            </div>
+            <div class="check-desc">À ~399 m de Mining Rift (ouest/sud-ouest du camp). Atterris sur les rampes latérales du toit du temple maya et creuse à la pioche dans le coin de la fougère (ou brise la fenêtre/grille sur le flanc) pour tomber droit devant le coffre d'or final, puis double saut pour ressortir.</div>
+          </div>
+
+          <div class="spot-card searchable" data-combat="dodge" data-mist="mist">
+            <div class="spot-head">
+              <div class="spot-title">6. Cromville / Throne Room (bonus haut niveau)</div>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" class="tbl-check" data-id="spot_6" /> Visité ce tour
+              </label>
+            </div>
+            <div class="spot-meta">
+              <span class="badge">Esquivables par les toits</span>
+              <span class="badge badge-coral">Attention Brume</span>
+            </div>
+            <div class="check-desc">Tout en haut au nord du Bassin. 3 coffres d'or + plusieurs coffres d'argent en planant de toit en toit depuis une tour d'escaliers à l'ouest. Avertissement Flamme 4–5 : la ville basse est sous Brume et le château est calibré pour la fin du Bassin (quête <em>Crown of Sorrow</em> dans la salle du trône → Flamme 10). Teste en longeant les remparts ; sinon reste sur les spots 1–5.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loot Sort Table -->
+      <div class="card searchable">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          Tri strict du loot (190–195 coffres du Bassin)
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:44px;">Ok</th>
+                <th>Emplacement</th>
+                <th>Item à garder</th>
+                <th>Bonus clés</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" class="tbl-check gl-trigger" data-id="loot_vesztah" /></td>
+                <td>Masse 1 main <span class="badge badge-gold">Priorité</span></td>
+                <td><strong>Vesztah's Mace</strong></td>
+                <td>50 % contondant / 50 % choc (0,6 s), vol de vie +8 (Commun) et +3 % (Légendaire), +10 % choc ×2, +10 % contondant</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="tbl-check gl-trigger" data-id="loot_wrath" /></td>
+                <td>Masse 1 main <span class="badge">Alt.</span></td>
+                <td><strong>Mace of Wrath</strong></td>
+                <td>50 % contondant / 50 % glace (0,6 s), +20 % Attaque impitoyable (Commun), +20 % représailles (Épique), +10 % glace ×3</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="tbl-check gl-trigger" data-id="loot_gb_chest" /></td>
+                <td>Torse lourd <span class="badge badge-gold">Feu vert</span></td>
+                <td><strong>Golden Bulwark Chestplate</strong></td>
+                <td>Set Golden Bulwark (niv. 40, hors Rare : 322 physique / 182 magique au total). Torse : +360 PV + +1 <em>Heavy Plates</em>. <em>Astuce : équipe chaque pièce lourde dès qu'elle tombe, même encore en Mage !</em></td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="tbl-check" data-id="loot_gb_others" /></td>
+                <td>Autres pièces armure</td>
+                <td><strong>Golden Bulwark Set</strong> (casque, pantalon, bottes, gants)</td>
+                <td>Casque 63/35 + +44 % Attaque impitoyable + +1 <em>Nemesis</em> ; pantalon +1 <em>Shiny Plates</em> ; bottes +18 régén PV ×2 + +1 <em>Earth Aura</em> (Légendaire)</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="tbl-check gl-trigger" data-id="loot_gb_shield" /></td>
+                <td>Bouclier <span class="badge badge-gold">Feu vert</span></td>
+                <td><strong>Golden Bulwark Shield</strong></td>
+                <td>25 % blocage, +1 <em>Power Parry</em> en Inhabituel et en Légendaire (+2 au total)</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="tbl-check" data-id="loot_ring" /></td>
+                <td>Anneaux (×2, niv. 40)</td>
+                <td><strong>Ultimate Ring of Health</strong></td>
+                <td>+45 PV, +9 régén PV, -60 s trempé ; +120 PV (Commun), +18 régén PV (Inhabituel), +1 <em>Veteran</em> (Rare), +7 vol de vie (Épique), +1 <em>Battle Heal</em> (Légendaire)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-gold" style="margin-top:12px; margin-bottom:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <div>
+            <strong>À ignorer ici &amp; recyclage</strong>
+            Ignore <em>Solar Mace / Sunset Mace</em> (seulement 5 coffres sur 144 au Bassin) et <em>Sunpiercer Set</em> (orienté armes à deux mains). Démantle tout le surplus en Runes pour financer les améliorations.
+          </div>
+        </div>
+      </div>
+
+      <!-- Videos -->
+      <div class="card searchable">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          Vidéos guides (pré-1.0)
+        </div>
+        <div class="hero-sub" style="margin-bottom:10px;">Vidéos pré-1.0 : emplacements et accès valides, tranche de niveau potentiellement différente en 1.0.</div>
+        <div class="grid grid-3">
+          <a class="video-link" href="https://www.youtube.com/watch?v=SHpOC9KD4Mc" target="_blank" rel="noopener">
+            <strong>SverkerBonk</strong>
+            <span>Enshrouded | The ULTIMATE WEAPON FARM route in the Wake of the Water update! (route Cromville → Endflame → Mining Rift → Drak'Dal Temple, murs/fenêtres à casser)</span>
+          </a>
+          <a class="video-link" href="https://www.youtube.com/watch?v=UAd7II7mBQY" target="_blank" rel="noopener">
+            <strong>KiahOnFire</strong>
+            <span>12 LEGENDARY Golden Chest Farming Locations - Level 50 Chests - Veilwater Basin (entrée sous-marine Fishing Island, Mining Rift, Endflame, 3 coffres Cromville)</span>
+          </a>
+          <a class="video-link" href="https://www.youtube.com/watch?v=LQiMqFGgXWg" target="_blank" rel="noopener">
+            <strong>Chupacabra Tutorials</strong>
+            <span>ULTIMATE Enshrouded LVL45-50 Chest Farm Locations Guide - 27+ Chests &amp; Boss Cheese (raccourci fougère au sommet du Drak'Dal Temple + circuit étendu Cromville)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PHASE 3 RESPEC PALADIN -->
+    <section id="tab-phase3" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>Phase 3 : Respec Paladin (128 pts)</h2>
+        <p>Condition « Feu vert » : au moins <em>Vesztah's Mace</em> (ou <em>Mace of Wrath</em>) + <em>Golden Bulwark Shield</em> + <em>Golden Bulwark Chestplate</em> (idéalement 1–2 pièces lourdes de plus et 1 <em>Ultimate Ring of Health</em>).</p>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Étapes de bascule
+        </div>
+        <ul class="checklist">
+          <li class="check-item"><input type="checkbox" data-id="p3_step_upg" /><div class="check-content"><div class="check-text-title">1. Améliorer masse &amp; bouclier chez le Forgeron</div><div class="check-desc">Utilise les Runes recyclées pendant la Phase 2.</div></div></li>
+          <li class="check-item"><input type="checkbox" data-id="p3_step_respec" /><div class="check-content"><div class="check-text-title">2. Autel de la Flamme → Remboursement total</div><div class="check-desc">Coût : <strong>127 Runes</strong> / 2 917 disponibles.</div></div></li>
+          <li class="check-item"><input type="checkbox" data-id="p3_step_alloc" /><div class="check-content"><div class="check-text-title">3. Allouer les 128 points dans l'ordre strict des 4 blocs</div><div class="check-desc">Les budgets ci-dessous sont approximatifs selon les nœuds de liaison.</div></div></li>
+        </ul>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card searchable">
+          <div class="card-title">Bloc 1 : Mobilité, grappin et Blink <span class="badge badge-gold mono" style="margin-left:auto;">~22–28 pts</span></div>
+          <p style="margin:0;color:var(--muted);font-size:0.88rem;">Double Jump, 1 pt Spirit, Mana Currents, Updraft ; Merciless Attack, Power Parry 3/3, Opportunity, Grounding Hook, Slayer Hook, Snap ; crochet Battlemage (Evasion Attack, Eternal Spark 1, Blink, Emergency Blink).</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-title">Bloc 2 : Cœur Warrior et Barbarian <span class="badge badge-gold mono" style="margin-left:auto;">~42–48 pts</span></div>
+          <p style="margin:0;color:var(--muted);font-size:0.88rem;">Warrior's Path (max), Battle Heal 3/3, One-Handed Specialization, Veteran 3/3, Swift Blades, Heavy-Handed (max) ; Barbarian (+5 Force), Brute 3/3, Bash 3/3 et nœuds Force / Santé du trajet.</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-title">Bloc 3 : Blindage Guardian <span class="badge badge-gold mono" style="margin-left:auto;">~26–30 pts</span></div>
+          <p style="margin:0;color:var(--muted);font-size:0.88rem;">Heavy Plates 3/3, Shiny Plates 3/3, Tower Warden, Absorb 1, Thick Skin (+2 Constitution à la Flamme 4 et 5) et Earth Aura 1 (10 % rés. physique et magique).</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-title">Bloc 4 : Socle Paladin / Healer <span class="badge badge-gold mono" style="margin-left:auto;">~22–30 pts</span></div>
+          <p style="margin:0;color:var(--muted);font-size:0.88rem;">Healer 3/3, Water Aura 1/3, Waters of Life, puis derniers points vers Exalted (+2 Intelligence à la Flamme 4 et 5) et Life Essence 3/3.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-coral searchable">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        <div>
+          <strong>À laisser de côté à 128 pts</strong>
+          Toute la branche <em>Wizard</em> (Arsonist, Radiant Aura, Counter-Strike), la fin de <em>Survivor</em> (Runner, Good Metabolism, Dessert Stomach) et les secondaires <em>Athlete</em> (Crash Down Force, Upward Slash, Vigorous Deflection).
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          Raccourcis et nourriture
+        </div>
+        <div class="grid grid-2">
+          <div style="font-size:0.88rem;color:var(--muted);">
+            <strong style="color:var(--text);">Raccourcis :</strong> Masse + bouclier en main principale ; Tempête violette ou bâton d'appoint pour sorts utilitaires (<em>Heal Cascade</em>, <em>Pillar of Flames / Fireball</em>, <em>Hollow Wretch</em> si disponible).
+          </div>
+          <div style="font-size:0.88rem;color:var(--muted);">
+            <strong style="color:var(--text);">3 plats :</strong> Santé / Constitution, Force / mêlée, Endurance / régénération.
+          </div>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Boucle de combat Paladin
+        </div>
+        <div class="flow-row">
+          <div class="flow-step">
+            <div class="flow-num">Étape 1</div>
+            <strong>Grappin</strong>
+            <span>Grounding Hook (volants) ou Slayer Hook (gros)</span>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Étape 2</div>
+            <strong>Evasion Attack</strong>
+            <span>Ouverture dynamique au contact</span>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Étape 3</div>
+            <strong>Parade (Bash)</strong>
+            <span>Parade physique pour ouvrir Attaques impitoyables</span>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Étape 4</div>
+            <strong>Masse &amp; soin</strong>
+            <span>Enchaîner à la masse (Battle Heal sur critiques)</span>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">Étape 5</div>
+            <strong>Blink de sortie</strong>
+            <span>Sortir des grosses attaques de boss</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PHASE 4 ÉLITES & DONJON -->
+    <section id="tab-phase4" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>Phase 4 : Élites &amp; Donjon</h2>
+        <p>Drops ciblés dans le Bassin de Veilwater une fois le Paladin opérationnel.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card searchable">
+          <div class="card-title">Drak'Dal Chieftain</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">16 points de spawn au Bassin · niv. 37–43</div>
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox" data-id="p4_armoring" /><div class="check-content"><div class="check-text-title">Gem of Armoring</div><div class="check-desc">Orbe de résistance/immunité courte aux dégâts à l'élimination</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p4_hyper" /><div class="check-content"><div class="check-text-title">Gem of Hyperspecialization</div><div class="check-desc">Recharge rapide de la spéciale</div></div></li>
+          </ul>
+          <div style="margin-top:10px;font-size:0.82rem;color:var(--gold);">Conseil : glisser la meilleure dans <em>Vesztah's Mace</em> ou <em>Mace of Wrath</em>.</div>
+        </div>
+
+        <div class="card searchable">
+          <div class="card-title">Fell Black Knight</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">5 points de spawn entre Bassin et Berceau des cendres</div>
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox" data-id="p4_fbk_shield" /><div class="check-content"><div class="check-text-title">Fell Black Knight Shield <span class="badge mono">10 %</span></div><div class="check-desc">25 % blocage, ×1,2 parade, +5 % rés. contondant/tranchant/perforant/Brume, +2 <em>Power Parry</em> en Légendaire</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p4_fbk_ring" /><div class="check-content"><div class="check-text-title">Ultimate Ring of Health <span class="badge mono">3 %</span></div><div class="check-desc">Alternative de drop sur ce chevalier</div></div></li>
+          </ul>
+          <div class="callout callout-coral" style="margin-top:10px;margin-bottom:0;padding:10px 12px;font-size:0.8rem;">
+            <div>
+              <strong>Alerte Bassin</strong>
+              Ne t'acharne pas dessus au Bassin pour <em>Armoring</em> ou <em>Hyperspecialization</em> — il n'y lâche que <em>Gem of Currents</em> et <em>Gem of Aerobatics</em> (10 %).
+            </div>
+          </div>
+        </div>
+
+        <div class="card searchable">
+          <div class="card-title">Salles Creuses du Bassin</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">Prérequis avant d'entrer :</div>
+          <ul class="checklist" style="margin-bottom:12px;">
+            <li class="check-item"><input type="checkbox" data-id="p4_hh_key" /><div class="check-content"><div class="check-text-title">Veilwater Basin Bone Key</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p4_hh_ecto" /><div class="check-content"><div class="check-text-title">Ectoplasm Aggregates</div><div class="check-desc">Bon stock pour les coffres salle finale</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p4_hh_dive" /><div class="check-content"><div class="check-text-title">Casque de plongée &amp; palmes</div><div class="check-desc">Passages sous-marins prolongés</div></div></li>
+          </ul>
+          <div style="font-size:0.82rem;color:var(--gold);margin-bottom:6px;font-weight:600;">Drops :</div>
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox" data-id="p4_hh_necro" /><div class="check-content"><div class="check-text-title">Gem of Greater Necromancy</div><div class="check-desc">Sur les <em>Hollow Reapers</em> (~40 % drop ; invoque 1 Hollow Reaper allié à 10 % par élimination, 1 actif max)</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p4_hh_shield" /><div class="check-content"><div class="check-text-title">Cursed Mocking Shield</div><div class="check-desc">Dans les 85 coffres (25 % blocage, ×1,2 parade, +5 % rés. glace/tranchant, +5 % dégâts contondants en Légendaire)</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p4_hh_set" /><div class="check-content"><div class="check-text-title">Venerable Hollow Set</div><div class="check-desc">Sarcophages or et argent uniquement (210 physique / 210 magique en Légendaire, +360 PV, +6 blocage, +15 % puis +20 % dégâts contondants — look casque/pantalon de la vidéo Paladin)</div></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PHASE 5 ENDGAME -->
+    <section id="tab-phase5" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>Phase 5 : Endgame — Berceau des cendres</h2>
+        <p>Flamme 5 → 9+ (puis 10), transition vers l'<em>Immortal Reaper Paladin</em> complet.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card searchable">
+          <div class="card-title">1. Points de compétence &amp; niveaux</div>
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox" data-id="p5_pts" /><div class="check-content"><div class="check-text-title">128 → ~204 pts · niv. 48 → 50</div><div class="check-desc">Cibler Racines de Brume et Puits d'élixir pour débloquer <em>Wizard</em> (Arsonist, Counter-Strike), <em>Crash Down Attack</em>, <em>Survivor</em> (Dessert Stomach pour le 4e plat), et <em>Radiant Aura</em> en tout dernier.</div></div></li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <div class="card-title">2. Monter la Flamme au niveau 9 (puis 10)</div>
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox" data-id="p5_flame9" /><div class="check-content"><div class="check-text-title">Paliers pairs (6, 8, 10)</div><div class="check-desc"><em>Thick Skin</em> et <em>Exalted</em> gagnent +1 attribut automatiquement à chaque palier pair.</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p5_craft" /><div class="check-content"><div class="check-text-title">Craft final niveau 45</div><div class="check-desc"><em>Embergard Helmet</em> (Forgeron), <em>Lifelock Chest / Gloves / Boots</em> (Alchimiste), <em>Crestflame Pants</em> (Forgeron).</div></div></li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <div class="card-title">3. Loot endgame (Berceau des cendres)</div>
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox" data-id="p5_solar" /><div class="check-content"><div class="check-text-title">2× Solar Mace (ou Sunset Mace)</div><div class="check-desc">Même en Rare pour +20 % représailles</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p5_rings" /><div class="check-content"><div class="check-text-title">2× Ancient Ring of Health</div><div class="check-desc"><em>Drak'Dal Spearfisher</em> 3 % et certains <em>Fogger</em> 2–3 %</div></div></li>
+            <li class="check-item"><input type="checkbox" data-id="p5_staff" /><div class="check-content"><div class="check-text-title">Crystal Water Staff</div><div class="check-desc">+3 <em>Mana Currents</em>, +2 <em>Healer</em></div></div></li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <div class="card-title">4. Look final (touche R — tout teint en blanc)</div>
+          <ul class="checklist">
+            <li class="check-item"><input type="checkbox" data-id="p5_look" /><div class="check-content"><div class="check-text-title">Apparence Paladin blanc</div><div class="check-desc">Casque <em>Venerable Hollow</em>, torse <em>Lifelock</em> équipé, gants <em>Sky Spectre</em>, pantalon <em>Venerable Hollow</em>, bottes <em>Brazen Bull</em>.</div></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Guide de Transition Mage 48 → Paladin · Enshrouded 1.0 · Sauvegarde locale automatique (localStorage) · Prêt pour impression (@media print)
+    </div>
+  </footer>
+
+  <!-- Custom Confirm Reset Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal">
+      <h3 id="resetModalTitle">Réinitialiser la progression ?</h3>
+      <p>Toutes les cases cochées de ce guide seront remises à zéro dans ce navigateur (les 2 validations initiales Flamme 5 seront conservées).</p>
+      <div class="modal-actions">
+        <button class="btn" id="cancelResetBtn">Annuler</button>
+        <button class="btn btn-danger" id="confirmResetBtn">Tout réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'enshrouded_paladin_guide_v1';
+      const DEFAULT_CHECKED = { p1_res_surv: true, p1_res_spark: true };
+
+      // Load state
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_CHECKED };
+          return JSON.parse(raw);
+        } catch (e) {
+          return { ...DEFAULT_CHECKED };
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // ignore storage quota errors
+        }
+      }
+
+      let state = loadState();
+
+      // Tabs
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const searchInput = document.getElementById('searchInput');
+
+      function switchTab(tabId) {
+        tabBtns.forEach(btn => {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+        });
+        applySearch();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('[data-jump]').forEach(el => {
+        el.addEventListener('click', () => switchTab(el.dataset.jump));
+      });
+
+      // Checkboxes & Progress
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-id]');
+      const progressText = document.getElementById('globalProgressText');
+      const progressFill = document.getElementById('globalProgressFill');
+
+      function syncCheckboxesFromState() {
+        checkboxes.forEach(cb => {
+          const id = cb.dataset.id;
+          cb.checked = !!state[id];
+          const item = cb.closest('.check-item');
+          if (item) item.classList.toggle('checked', cb.checked);
+        });
+        updateProgress();
+        updateGreenlight();
+      }
+
+      function updateProgress() {
+        const total = checkboxes.length;
+        let done = 0;
+        checkboxes.forEach(cb => { if (cb.checked) done++; });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressText.textContent = pct + ' % (' + done + ' / ' + total + ')';
+        progressFill.style.width = pct + '%';
+      }
+
+      function updateGreenlight() {
+        const hasMace = !!(state.loot_vesztah || state.loot_wrath);
+        const hasShield = !!state.loot_gb_shield;
+        const hasChest = !!state.loot_gb_chest;
+
+        document.getElementById('gl-mace').classList.toggle('ready', hasMace);
+        document.getElementById('gl-shield').classList.toggle('ready', hasShield);
+        document.getElementById('gl-chest').classList.toggle('ready', hasChest);
+
+        const badge = document.getElementById('greenlightBadge');
+        if (hasMace && hasShield && hasChest) {
+          badge.textContent = 'FEU VERT RESPEC';
+          badge.className = 'badge badge-cyan';
+        } else {
+          const count = [hasMace, hasShield, hasChest].filter(Boolean).length;
+          badge.textContent = count + ' / 3 prérequis';
+          badge.className = 'badge badge-gold';
+        }
+      }
+
+      checkboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          state[cb.dataset.id] = cb.checked;
+          const item = cb.closest('.check-item');
+          if (item) item.classList.toggle('checked', cb.checked);
+          saveState(state);
+          updateProgress();
+          updateGreenlight();
+        });
+      });
+
+      // Allow clicking anywhere on .check-item
+      document.querySelectorAll('.check-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          if (e.target.tagName === 'INPUT' || e.target.tagName === 'A') return;
+          const cb = item.querySelector('input[type="checkbox"]');
+          if (!cb) return;
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event('change'));
+        });
+      });
+
+      // Search filter (scoped to active tab)
+      function applySearch() {
+        const q = searchInput.value.trim().toLowerCase();
+        const activePanel = document.querySelector('.tab-panel.active');
+        if (!activePanel) return;
+        activePanel.querySelectorAll('.searchable').forEach(el => {
+          if (!q) {
+            el.classList.remove('hidden-by-search');
+          } else {
+            const match = el.textContent.toLowerCase().includes(q);
+            el.classList.toggle('hidden-by-search', !match);
+          }
+        });
+      }
+
+      searchInput.addEventListener('input', applySearch);
+
+      // Spot Filters
+      const filterPills = document.querySelectorAll('#spotFilters .filter-pill');
+      const spotCards = document.querySelectorAll('#spotsGrid .spot-card');
+
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          filterPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const mode = pill.dataset.filter;
+          spotCards.forEach(card => {
+            let show = true;
+            if (mode === 'none') show = card.dataset.combat === 'none';
+            if (mode === 'dodge') show = card.dataset.combat === 'dodge';
+            if (mode === 'clear') show = card.dataset.mist === 'clear';
+            card.style.display = show ? '' : 'none';
+          });
+        });
+      });
+
+      // Reset Modal
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        resetModal.classList.add('open');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetModal.classList.remove('open');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state = { ...DEFAULT_CHECKED };
+        saveState(state);
+        syncCheckboxesFromState();
+        resetModal.classList.remove('open');
+      });
+
+      // 30:00 Respawn Timer
+      const TOTAL_SECONDS = 30 * 60;
+      let remaining = TOTAL_SECONDS;
+      let timerInterval = null;
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerStatus = document.getElementById('timerStatus');
+      const timerBar = document.getElementById('timerBar');
+
+      function renderTimer() {
+        const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const s = String(remaining % 60).padStart(2, '0');
+        timerDisplay.textContent = m + ':' + s;
+        timerBar.style.width = ((remaining / TOTAL_SECONDS) * 100) + '%';
+        if (remaining === 0) {
+          timerDisplay.classList.add('done');
+          timerStatus.innerHTML = '<strong style="color:var(--gold);">30 min écoulées !</strong> Les coffres situés à plus de <strong>~562 m</strong> devraient être à nouveau disponibles.';
+        } else {
+          timerDisplay.classList.remove('done');
+          timerStatus.innerHTML = 'Éloigne-toi à plus de <strong>~562 m</strong> du chunk pendant le décompte.';
+        }
+      }
+
+      document.getElementById('timerStartBtn').addEventListener('click', () => {
+        if (timerInterval) return;
+        if (remaining === 0) remaining = TOTAL_SECONDS;
+        timerInterval = setInterval(() => {
+          if (remaining > 0) {
+            remaining--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+        }, 1000);
+      });
+
+      document.getElementById('timerPauseBtn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      });
+
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        remaining = TOTAL_SECONDS;
+        renderTimer();
+      });
+
+      // Init
+      syncCheckboxesFromState();
+      renderTimer();
+    })();
+  </script>
+</body>
+</html>
